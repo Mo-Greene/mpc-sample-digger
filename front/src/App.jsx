@@ -223,7 +223,7 @@ export default function App() {
     try {
       const track = await fetchRandomTrack(filters, currentTrack?.id);
       if (!track) {
-        showToast("조건에 맞는 랜덤 트랙이 없습니다.");
+        showToast("No matching tracks found.");
         return;
       }
       playTrack(track, true);
@@ -239,7 +239,7 @@ export default function App() {
       return;
     }
     if (tracks.length === 0) {
-      showToast("재생할 트랙이 없습니다.");
+      showToast("No tracks available.");
       return;
     }
     const idx = currentTrack ? tracks.findIndex((t) => t.id === currentTrack.id) : 0;
@@ -254,7 +254,7 @@ export default function App() {
       return;
     }
     if (tracks.length === 0) {
-      showToast("재생할 트랙이 없습니다.");
+      showToast("No tracks available.");
       return;
     }
     const idx = currentTrack ? tracks.findIndex((t) => t.id === currentTrack.id) : -1;
@@ -266,10 +266,10 @@ export default function App() {
   onErrorRef.current = (code) => {
     consecutiveErrorRef.current += 1;
     if (consecutiveErrorRef.current > 5) {
-      showToast(`재생 불가 영상(오류 ${code}). 다른 트랙을 선택해 주세요.`);
+      showToast(`Video unavailable (error ${code}). Please select another track.`);
       return;
     }
-    showToast("외부 재생이 차단된 영상입니다. 다음 트랙으로 넘어갑니다.");
+    showToast("Embed disabled on this video. Skipping to next track.");
     setTimeout(() => {
       if (typeof onEndedRef.current === "function") {
         onEndedRef.current();
@@ -332,7 +332,7 @@ export default function App() {
       const nextCues = [...trackCues];
       nextCues[index] = now;
       setCueMap((prev) => ({ ...prev, [currentTrack.id]: nextCues }));
-      showToast(`PAD ${index + 1} 지정: ${formatTime(now)}`);
+      showToast(`PAD ${index + 1} set: ${formatTime(now)}`);
     },
     [currentTrack, cueMap, flashPad, showToast]
   );
@@ -352,7 +352,7 @@ export default function App() {
   const handleClearAllCues = useCallback(() => {
     if (!currentTrack) return;
     setCueMap((prev) => ({ ...prev, [currentTrack.id]: [...EMPTY_CUES] }));
-    showToast("큐 패드를 초기화했습니다.");
+    showToast("Cue pads cleared.");
   }, [currentTrack, showToast]);
 
   const handleTapTempo = useCallback(() => {
@@ -413,7 +413,7 @@ export default function App() {
       const updated = await toggleTrackFavorite(currentTrack.id);
       setCurrentTrack(updated);
       await reloadTracks();
-      showToast(updated.favorite ? "즐겨찾기에 추가했습니다." : "즐겨찾기를 해제했습니다.");
+      showToast(updated.favorite ? "Added to favorites." : "Removed from favorites.");
     } catch (err) {
       showToast(err.message);
     }
@@ -423,13 +423,13 @@ export default function App() {
     if (!currentTrack) return;
     try {
       await skipTrack(currentTrack.id);
-      showToast("트랙을 스킵했습니다. 다음 랜덤 트랙으로 이동합니다.");
+      showToast("Track skipped.");
       await reloadTracks();
       const nextTrack = await fetchRandomTrack(filters, currentTrack.id);
       if (nextTrack) {
         playTrack(nextTrack, true);
       } else {
-        showToast("조건에 맞는 랜덤 트랙이 없습니다.");
+        showToast("No matching tracks found.");
       }
     } catch (err) {
       showToast(err.message);

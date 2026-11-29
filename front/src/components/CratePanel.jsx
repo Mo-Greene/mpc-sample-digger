@@ -16,12 +16,12 @@ export default function CratePanel({ tracks, currentTrackId, onSelectTrack }) {
         <h3>
           SAMPLES <span className="count-text">{tracks.length}</span>
         </h3>
-        <span className="shortcut-hint">Space 재생 · R 랜덤 · ←/→ 이전·다음</span>
+        <span className="shortcut-hint">Space Play · R Random · ←/→ Prev/Next</span>
       </div>
 
       <div className="track-list">
         {tracks.length === 0 ? (
-          <p className="empty-state">샘플 없음</p>
+          <p className="empty-state">No samples yet.</p>
         ) : (
           tracks.map((track) => {
             const isActive = currentTrackId === track.id;
