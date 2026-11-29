@@ -36,14 +36,14 @@ export default function DeckPanel({
         <div id="ytPlayer" ref={playerContainerRef} />
         {!hasTrack && (
           <div className="player-placeholder">
-            <p>트랙 선택 또는 <kbd>R</kbd></p>
+            <p>Select a track or press <kbd>R</kbd></p>
           </div>
         )}
       </div>
 
       <div className="track-header">
         <div className="track-meta">
-          <h2>{currentTrack?.title || "트랙을 선택하세요"}</h2>
+          <h2>{currentTrack?.title || "No track loaded"}</h2>
           <p className="meta-line">
             {hasTrack ? (
               <>
@@ -51,7 +51,7 @@ export default function DeckPanel({
                 <span className="dot">·</span>
                 <span>{currentTrack.genreLabel}</span>
                 <span className="dot">·</span>
-                <span>조회수 {formatViews(currentTrack.viewCount)}</span>
+                <span>{formatViews(currentTrack.viewCount)} views</span>
               </>
             ) : (
               <span>-</span>
@@ -64,19 +64,19 @@ export default function DeckPanel({
             type="button"
             className={`btn btn-secondary${currentTrack?.favorite ? " is-fav" : ""}`}
             disabled={!hasTrack}
-            title="즐겨찾기 (F)"
+            title="Favorite (F)"
             onClick={onToggleFavorite}
           >
-            {currentTrack?.favorite ? "★ 저장됨" : "☆ 즐겨찾기"}
+            {currentTrack?.favorite ? "★ Saved" : "☆ Save"}
           </button>
           <button
             type="button"
             className="btn btn-secondary"
             disabled={!hasTrack}
-            title="스킵 후 다음 랜덤 (S)"
+            title="Skip & next random (S)"
             onClick={onSkip}
           >
-            스킵
+            Skip
           </button>
         </div>
       </div>
@@ -94,7 +94,7 @@ export default function DeckPanel({
               type="button"
               className="btn btn-mini"
               disabled={!hasTrack}
-              title="10초 뒤로 (Shift + ←)"
+              title="Back 10s (Shift + ←)"
               onClick={() => onSeekRelative(-10)}
             >
               -10s
@@ -103,7 +103,7 @@ export default function DeckPanel({
               type="button"
               className="btn btn-mini"
               disabled={!hasTrack}
-              title="10초 앞으로 (Shift + →)"
+              title="Forward 10s (Shift + →)"
               onClick={() => onSeekRelative(10)}
             >
               +10s
@@ -126,7 +126,7 @@ export default function DeckPanel({
             <button
               type="button"
               className="btn btn-secondary btn-tap"
-              title="박자에 맞춰 클릭하거나 T 키 입력"
+              title="Tap tempo (T)"
               onClick={onTapTempo}
             >
               TAP <kbd>T</kbd>
@@ -138,7 +138,7 @@ export default function DeckPanel({
               <button
                 type="button"
                 className="btn btn-ghost btn-xs"
-                title="BPM 초기화"
+                title="Reset BPM"
                 onClick={onResetBpm}
               >
                 ✕
@@ -156,7 +156,7 @@ export default function DeckPanel({
                 className="btn btn-ghost btn-xs"
                 onClick={onClearAllCues}
               >
-                초기화
+                Clear
               </button>
             )}
           </div>
@@ -188,7 +188,7 @@ export default function DeckPanel({
                     <button
                       type="button"
                       className="cue-clear-btn"
-                      title={`PAD ${idx + 1} 지우기`}
+                      title={`Clear PAD ${idx + 1}`}
                       onClick={() => onClearCue(idx)}
                     >
                       ✕
@@ -201,7 +201,7 @@ export default function DeckPanel({
         </div>
 
         <div className="speed-row">
-          <span className="field-label">재생 속도</span>
+          <span className="field-label">SPEED</span>
           <div className="speed-buttons">
             {PLAYBACK_RATES.map((rate) => (
               <button

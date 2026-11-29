@@ -16,11 +16,11 @@ export default function TopBar({
 
       <div className="filters">
         <select
-          aria-label="장르 필터"
+          aria-label="Genre filter"
           value={filters.genre}
           onChange={(e) => onFilterChange({ genre: e.target.value })}
         >
-          <option value="">전체 장르</option>
+          <option value="">All Genres</option>
           {presets.map((p) => (
             <option key={p.genre} value={p.genre}>
               {p.label}
@@ -29,14 +29,14 @@ export default function TopBar({
         </select>
 
         <select
-          aria-label="조회수 필터"
+          aria-label="Max views filter"
           value={filters.maxViews}
           onChange={(e) => onFilterChange({ maxViews: e.target.value })}
         >
-          <option value="">조회수 전체</option>
-          <option value="5000">5천 이하</option>
-          <option value="50000">5만 이하</option>
-          <option value="250000">25만 이하</option>
+          <option value="">Any Views</option>
+          <option value="5000">&le; 5K Views</option>
+          <option value="50000">&le; 50K Views</option>
+          <option value="250000">&le; 250K Views</option>
         </select>
 
         <label className="toggle-chip">
@@ -45,23 +45,23 @@ export default function TopBar({
             checked={filters.favoriteOnly}
             onChange={(e) => onFilterChange({ favoriteOnly: e.target.checked })}
           />
-          <span>즐겨찾기</span>
+          <span>Favorites</span>
         </label>
 
         <span className="topbar-divider" />
 
         <button type="button" className="btn btn-secondary" onClick={onOpenCollect}>
-          + 수집
+          + Collect
         </button>
         <button type="button" className="btn btn-primary" onClick={onRandomDig}>
-          랜덤 디깅
+          Random
           <kbd>R</kbd>
         </button>
         <button
           type="button"
           className="btn btn-secondary btn-theme"
-          title={theme === "dark" ? "주간 모드로 전환" : "야간 모드로 전환"}
-          aria-label={theme === "dark" ? "주간 모드로 전환" : "야간 모드로 전환"}
+          title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           onClick={onToggleTheme}
         >
           {theme === "dark" ? (

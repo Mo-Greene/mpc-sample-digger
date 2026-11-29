@@ -34,8 +34,8 @@ export default function CollectModal({
 
   const selectedPreset = presets.find((p) => p.genre === genre);
   const keywordPlaceholder = selectedPreset
-    ? `기본값: ${selectedPreset.defaultQuery}`
-    : "예: 70s japanese jazz vinyl rip";
+    ? `Default: ${selectedPreset.defaultQuery}`
+    : "e.g. 70s japanese jazz vinyl rip";
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -49,16 +49,16 @@ export default function CollectModal({
         maxViewCount: maxViewCount !== "" ? Number(maxViewCount) : null,
         minDurationSec: minDurationSec !== "" ? Number(minDurationSec) : null,
         maxDurationSec: maxDurationSec !== "" ? Number(maxDurationSec) : null,
-        maxResults: maxResults !== "" ? Number(maxResults) : 25
+        maxResults: maxResults !== "" ? Number(maxResults) : 50
       };
 
       const data = await collectYoutubeTracks(payload);
       setResultMsg(
-        `수집 완료! 검색 ${data.fetched}건 중 신규 저장 ${data.saved}건 (중복 ${data.skippedDuplicate}건, 필터 제외 ${data.filteredOut}건)`
+        `Collected ${data.saved} new tracks out of ${data.fetched} fetched (${data.skippedDuplicate} duplicates, ${data.filteredOut} filtered).`
       );
       await onCollected();
     } catch (err) {
-      onError(err.message || "수집 요청 실패");
+      onError(err.message || "Collection request failed.");
     } finally {
       setSubmitting(false);
     }
@@ -68,7 +68,7 @@ export default function CollectModal({
     <div className="modal" role="dialog" aria-modal="true">
       <div className="modal-card">
         <div className="modal-header">
-          <h3>YouTube 희귀 샘플 수집</h3>
+          <h3>Collect YouTube Samples</h3>
           <button type="button" className="btn btn-ghost" onClick={onClose}>
             ✕
           </button>
@@ -76,17 +76,17 @@ export default function CollectModal({
 
         {!youtubeApiConfigured && (
           <div className="notice-box">
-            <strong>YouTube API 키가 아직 설정되지 않았습니다.</strong>
+            <strong>YouTube API key is not configured.</strong>
             <p>
-              환경변수 <code>YOUTUBE_API_KEY</code>를 설정한 뒤 서버를 실행하면 실시간 수집이
-              가능합니다. (상세 방법은 README.md 참고)
+              Set <code>YOUTUBE_API_KEY</code> in <code>back/.env.dev</code> and restart the
+              backend with the <code>dev</code> profile.
             </p>
           </div>
         )}
 
         <form className="collect-form" onSubmit={handleSubmit}>
           <label>
-            <span>장르 프리셋</span>
+            <span>Genre Preset</span>
             <select value={genre} onChange={(e) => setGenre(e.target.value)}>
               {presets.map((p) => (
                 <option key={p.genre} value={p.genre}>
@@ -97,7 +97,7 @@ export default function CollectModal({
           </label>
 
           <label>
-            <span>검색 키워드 (비우면 프리셋 기본값 사용)</span>
+            <span>Search Keyword (leave blank for preset default)</span>
             <input
               type="text"
               value={keyword}
@@ -108,7 +108,7 @@ export default function CollectModal({
 
           <div className="form-grid-2">
             <label>
-              <span>최대 조회수 (희귀도)</span>
+              <span>Max Views (Rarity)</span>
               <input
                 type="number"
                 min="0"
@@ -118,7 +118,7 @@ export default function CollectModal({
               />
             </label>
             <label>
-              <span>수집 건수 (최대 50)</span>
+              <span>Max Results (1–50)</span>
               <input
                 type="number"
                 min="1"
@@ -131,7 +131,7 @@ export default function CollectModal({
 
           <div className="form-grid-2">
             <label>
-              <span>최소 길이 (초)</span>
+              <span>Min Duration (sec)</span>
               <input
                 type="number"
                 min="0"
@@ -140,7 +140,7 @@ export default function CollectModal({
               />
             </label>
             <label>
-              <span>최대 길이 (초)</span>
+              <span>Max Duration (sec)</span>
               <input
                 type="number"
                 min="10"
@@ -152,10 +152,10 @@ export default function CollectModal({
 
           <div className="modal-actions">
             <button type="button" className="btn btn-ghost" onClick={onClose}>
-              취소
+              Cancel
             </button>
             <button type="submit" className="btn btn-mpc" disabled={submitting}>
-              {submitting ? "수집 중..." : "수집 실행"}
+              {submitting ? "Collecting..." : "Collect"}
             </button>
           </div>
         </form>
