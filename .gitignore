@@ -1,0 +1,33 @@
+# Build & Gradle
+.gradle/
+build/
+!**/gradle/wrapper/gradle-wrapper.jar
+out/
+
+# Frontend
+node_modules/
+dist/
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Secrets & Environment Files (예시 파일만 포함)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+application-local.yml
+application-local.properties
+*.pem
+*.key
+*.p12
+*.jks
